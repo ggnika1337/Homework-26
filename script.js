@@ -7,22 +7,23 @@ async function dataImport() {
       title: products.title,
       price: products.price,
     }));
+    let index = 0;
     btn.addEventListener("click", () => {
-      //   let index = filtered;
-      //   click = index++;
-      filtered.forEach((products) => {
-        let span = document.createElement("span");
-        let p = document.createElement("p");
-        document.body.appendChild(span);
-        document.body.appendChild(p);
-        span.textContent = products.title;
-        p.textContent = products.price;
-      });
+      let span = document.createElement("span");
+      let p = document.createElement("p");
+      document.body.appendChild(span);
+      document.body.appendChild(p);
+      span.textContent = filtered[index].title;
+      p.textContent = filtered[index].price;
+      if (index > 20) {
+        index = 1;
+      } else {
+        index++;
+      }
     });
   } catch (error) {
     console.log("error");
   }
 }
 // ${number}
-
 dataImport();
